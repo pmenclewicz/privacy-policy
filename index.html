@@ -41,6 +41,12 @@
             margin-top: 30px;
             color: #24292e;
         }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
         .footer {
             margin-top: 50px;
             font-size: 0.9em;
@@ -54,6 +60,13 @@
         .content-section.active {
             display: block;
         }
+        a {
+            color: #0078d4;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -66,67 +79,109 @@
     <!-- WERSJA POLSKA -->
     <div id="lang-pl" class="content-section">
         <h1>Polityka Prywatności</h1>
-        <p>Ostatnia aktualizacja: <strong>24 LIPCA 2026</strong></p>
+        <p>Ostatnia aktualizacja: <strong>24 SIERPNIA 2026</strong></p>
 
-        <p>Niniejsza Polityka Prywatności określa zasady przetwarzania i ochrony informacji w aplikacji <strong>fileflow-AI</strong> (zwanej dalej "Aplikacją").</p>
+        <p>Niniejsza Polityka Prywatności określa zasady przetwarzania i ochrony informacji w aplikacji <strong>fileflow-AI</strong> (zwanej dalej „Aplikacją”). Niniejszy dokument spełnia wymogi wymaganego przez Microsoft Store udostępniania informacji o przetwarzaniu danych.</p>
 
-        <h2>1. Zbieranie i wykorzystanie danych</h2>
-        <p>Aplikacja szanuje prywatność użytkowników. W ramach standardowego działania:</p>
+        <h2>1. Zasada działania Aplikacji i brak serwerów wydawcy</h2>
+        <p>Aplikacja jest lokalnym narzędziem uruchamianym bezpośrednio na urządzeniu Użytkownika. <strong>Wydawca Aplikacji nie posiada ani nie utrzymuje własnych serwerów pośredniczących, nie gromadzi, nie przechowuje ani nie przetwarza danych osobowych ani plików Użytkownika.</strong></p>
+
+        <h2>2. Przetwarzanie Danych i Integracja z Zewnętrznym AI (Google Gemini API)</h2>
+        <p>Aplikacja umożliwia kategoryzację i porządkowanie plików przy użyciu algorytmów sztucznej inteligencji. Użytkownik ma pełną kontrolę nad wyborem dostawcy AI oraz opcjami przesyłania danych.</p>
+
+        <p>W przypadku wybrania zewnętrznego dostawcy AI (np. <strong>Google Gemini API</strong>) i wprowadzenia własnego klucza API:</p>
         <ul>
-            <li><strong>Aplikacja nie gromadzi, nie przechowuje ani nie przesyła żadnych danych osobowych</strong> użytkowników na zewnętrzne serwery podmiotu odpowiedzialnego za Aplikację.</li>
-            <li>Wszelkie pliki, dane oraz ustawienia przetwarzane przez Aplikację pozostają wyłącznie na urządzeniu lokalnym Użytkownika.</li>
+            <li><strong>Przesyłane dane:</strong> Podczas analizy plików Aplikacja wysyła bezpośrednio z urządzenia Użytkownika do serwerów API dostawcy (Google LLC) wyłącznie dane niezbędne do wygenerowania reguł kategoryzacji. Są to:
+                <ul>
+                    <li>Metadane plików (nazwa pliku, rozszerzenie, rozmiar, ścieżka).</li>
+                    <li>Próbki tekstowe / podgląd zawartości tekstowej wybranych dokumentów (jeśli włączono opcję analizy zawartości).</li>
+                    <li>Skompresowane miniaturki obrazów w postaci ciągu zakodowanego w Base64 / JPEG (jeśli włączono analizę wizualną obrazów).</li>
+                </ul>
+            </li>
+            <li><strong>Cel przetwarzania:</strong> Przetwarzanie powyższych danych odbywa się wyłącznie w celu automatycznego opisania zawartości plików i wygenerowania sugerowanych reguł podziału na foldery.</li>
+            <li><strong>Bezpieczeństwo klucza API:</strong> Klucz API wprowadzany przez Użytkownika jest przechowywany wyłącznie lokalnie na urządzeniu Użytkownika i nie jest udostępniany osobom trzecim ani wydawcy Aplikacji.</li>
+            <li><strong>Dostawca zewnętrzny:</strong> Usługa przetwarzania chmurowego realizowana jest przez Google LLC. Zachęcamy do zapoznania się z <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Polityką Prywatności Google</a> oraz zasadami wykorzystania danych w usługach Google API.</li>
         </ul>
 
-        <h2>2. Połączenia z zewnętrznymi usługami (API)</h2>
-        <p>Jeśli Aplikacja korzysta z zewnętrznych dostawców usług (np. API modeli językowych AI, usług chmurowych itp.):</p>
+        <h2>3. Przetwarzanie Lokalne (Heurystyka i Lokalne AI)</h2>
+        <p>Użytkownik może korzystać z Aplikacji bez przesyłania jakichkolwiek danych na zewnątrz:</p>
         <ul>
-            <li>Zapytania kierowane do zewnętrznych usług są przesyłane bezpośrednio z urządzenia Użytkownika do odpowiedniego dostawcy.</li>
-            <li>Klucze API podawane przez Użytkownika w Aplikacji są przechowywane bezpiecznie wyłącznie w lokalnej pamięci urządzenia.</li>
+            <li>W trybie <strong>Heurystycznym</strong> lub przy użyciu <strong>Lokalnego AI (np. Ollama / Llama)</strong>, wszelka analiza plików oraz generowanie reguł odbywa się w 100% na lokalnym procesorze/arcie graficznej urządzenia Użytkownika. Żadne próbki plików ani miniaturki nie są wysyłane do sieci Internet.</li>
         </ul>
 
-        <h2>3. Uprawnienia Aplikacji</h2>
-        <p>Aplikacja może wymagać dostępu do określonych zasobów systemu (np. dostępu do wybranego folderu na dysku) wyłącznie w celu realizacji swoich podstawowych funkcji. Aplikacja nie uzyskuje dostępu do plików bez wyraźnej akcji lub zgody Użytkownika.</p>
+        <h2>4. Uprawnienia Aplikacji i Dostęp do Plików</h2>
+        <p>Aplikacja wymaga dostępu do systemu plików urządzenia (wybranych przez Użytkownika katalogów) wyłącznie w celu odczytu metadanych, tworzenia miniatur, generowania podglądu tekstowego oraz wykonywania operacji przenoszenia lub kopiowania plików zgodnie z zatwierdzonymi przez Użytkownika regułami.</p>
 
-        <h2>4. Zmiany w Polityce Prywatności</h2>
-        <p>Zastrzegamy sobie prawo do aktualizacji niniejszej Polityki Prywatności w dowolnym momencie. Wszystkie zmiany będą publikowane na tej stronie.</p>
+        <h2>5. Kontrola i Prawa Użytkownika</h2>
+        <p>Użytkownik w każdej chwili posiada pełną kontrolę nad zakresem przetwarzanych danych. Może w ustawieniach Aplikacji:</p>
+        <ul>
+            <li>Włączyć lub wyłączyć wysyłanie podglądu tekstowego dokumentów.</li>
+            <li>Włączyć lub wyłączyć generowanie i wysyłanie miniatur obrazów.</li>
+            <li>Zmienić dostawcę AI na silnik lokalny lub tryb heurystyczny.</li>
+            <li>Usunąć zapamiętane klucze API.</li>
+        </ul>
 
-        <h2>5. Kontakt</h2>
-        <p>W razie jakichkolwiek pytań lub wątpliwości dotyczących niniejszej Polityki Prywatności, możesz skontaktować się z autorem Aplikacji pod adresem e-mail: <strong>pmenclewicz@wp.pl</strong>.</p>
+        <h2>6. Zmiany w Polityce Prywatności</h2>
+        <p>Zastrzegamy sobie prawo do aktualizacji niniejszej Polityki Prywatności w przypadku wprowadzenia nowych funkcji lub zmian w przepisach prawa. Aktualna wersja będzie zawsze publikowana na tej stronie.</p>
+
+        <h2>7. Kontakt</h2>
+        <p>W przypadku jakichkolwiek pytań, wątpliwości lub zgłoszeń dotyczących prywatności w Aplikacji, prosimy o kontakt z autorem pod adresem e-mail: <strong>pmenclewicz@wp.pl</strong>.</p>
     </div>
 
     <!-- WERSJA ANGIELSKA -->
     <div id="lang-en" class="content-section">
         <h1>Privacy Policy</h1>
-        <p>Last updated: <strong>JULY 24, 2026</strong></p>
+        <p>Last updated: <strong>AUGUST 24, 2026</strong></p>
 
-        <p>This Privacy Policy outlines the rules for the processing and protection of information in the application <strong>fileflow-AI</strong> (hereinafter referred to as the "Application").</p>
+        <p>This Privacy Policy outlines the practices regarding the processing and protection of information in the application <strong>fileflow-AI</strong> (hereinafter referred to as the "Application"). This document complies with the Microsoft Store requirements (Store Policy 10.5.1).</p>
 
-        <h2>1. Data Collection and Usage</h2>
-        <p>The Application respects user privacy. As part of its standard operation:</p>
+        <h2>1. Application Operations and Publisher Server Status</h2>
+        <p>The Application is a desktop tool running locally on the User's device. <strong>The Application publisher does not own, operate, or maintain any intermediate servers and does not collect, store, or process any personal data or files belonging to the User.</strong></p>
+
+        <h2>2. Data Processing and Third-Party AI Integration (Google Gemini API)</h2>
+        <p>The Application enables file categorization and organization using Artificial Intelligence algorithms. The User retains full control over the choice of AI provider and data transmission options.</p>
+
+        <p>When using an external AI provider (such as the <strong>Google Gemini API</strong>) with a user-supplied API key:</p>
         <ul>
-            <li><strong>The Application does not collect, store, or transmit any personal data</strong> of users to external servers owned by the publisher.</li>
-            <li>All files, data, and settings processed by the Application remain strictly on the User's local device.</li>
+            <li><strong>Data Transmitted:</strong> During file analysis, the Application transmits data directly from the User's device to the provider's API endpoints (Google LLC) strictly for generating organization rules. This includes:
+                <ul>
+                    <li>File metadata (file name, extension, file size, path).</li>
+                    <li>Text samples / text content previews of selected documents (if content analysis is enabled).</li>
+                    <li>Compressed image thumbnails encoded as Base64 / JPEG strings (if visual image analysis is enabled).</li>
+                </ul>
+            </li>
+            <li><strong>Purpose of Processing:</strong> Transmitted data is processed solely to automatically describe file content and generate suggested folder categorization rules.</li>
+            <li><strong>API Key Security:</strong> The API key provided by the User is stored securely and strictly on the User's local device. It is never transmitted to the Application publisher or third parties other than the designated API provider.</li>
+            <li><strong>Third-Party Service Provider:</strong> External cloud processing is provided by Google LLC. Users are encouraged to review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and Google API Services Terms.</li>
         </ul>
 
-        <h2>2. External Services and API Connections</h2>
-        <p>If the Application connects to third-party service providers (e.g., AI language model APIs, cloud services, etc.):</p>
+        <h2>3. Local Processing (Heuristics & Local AI)</h2>
+        <p>Users can operate the Application without transmitting any data over the Internet:</p>
         <ul>
-            <li>Requests sent to external services are transmitted directly from the User's device to the respective provider.</li>
-            <li>API keys provided by the User within the Application are stored securely and exclusively on the local device.</li>
+            <li>When set to <strong>Heuristic Mode</strong> or utilizing <strong>Local AI (e.g., Ollama / Llama)</strong>, all file scanning, image processing, and rule generation occur entirely on the User's local hardware. No file samples or thumbnails leave the local machine.</li>
         </ul>
 
-        <h2>3. Application Permissions</h2>
-        <p>The Application may require access to specific system resources (e.g., access to a selected folder on disk) solely to perform its core functions. The Application does not access files without the explicit action or consent of the User.</p>
+        <h2>4. Application Permissions and File System Access</h2>
+        <p>The Application requests access to local storage directories selected by the User solely to read file metadata, create thumbnails, extract text samples, and perform file movement or copying according to rules approved by the User.</p>
 
-        <h2>4. Changes to This Privacy Policy</h2>
-        <p>We reserve the right to update this Privacy Policy at any time. Any changes will be published on this page.</p>
+        <h2>5. User Control and Preferences</h2>
+        <p>The User retains complete control over the scope of data processed. Within the Application settings, Users can:</p>
+        <ul>
+            <li>Enable or disable text preview extraction for documents.</li>
+            <li>Enable or disable image thumbnail generation and transmission.</li>
+            <li>Switch AI providers to local models or offline heuristic modes.</li>
+            <li>Clear stored API keys from local storage at any time.</li>
+        </ul>
 
-        <h2>5. Contact Us</h2>
-        <p>If you have any questions or concerns regarding this Privacy Policy, you can contact the developer via email at: <strong>[YOUR CONTACT EMAIL]</strong>.</p>
+        <h2>6. Changes to This Privacy Policy</h2>
+        <p>We reserve the right to update this Privacy Policy to reflect application updates or regulatory changes. The latest version will always be published on this page.</p>
+
+        <h2>7. Contact Us</h2>
+        <p>If you have any questions or inquiries regarding this Privacy Policy or data security within the Application, please contact the developer via email at: <strong>pmenclewicz@wp.pl</strong>.</p>
     </div>
 
     <div class="footer">
-        <p>&copy; 2026, Paweł Menclewicz. All rights reserved.</p>
+        <p>&copy; 2026 Paweł Menclewicz. All rights reserved.</p>
     </div>
 
     <script>
